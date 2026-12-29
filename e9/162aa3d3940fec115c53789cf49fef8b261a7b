@@ -1,0 +1,31 @@
+test/groovy/scripts/BuildPrivateGradlePluginSpec.groovy
+  s_61f3803c542637::t_d0e79d64ea50a0 1-50,52-73,77-109
+  s_61f3803c542637::t_beb274255111f7 51,74-76
+test/groovy/net/wooga/jenkins/pipeline/stages/StagesSpec.groovy
+  s_61f3803c542637::t_addd9cdfbfd3ab 23,28,31,38
+  s_61f3803c542637::t_e9b28dd23b6efc 1-22,24-27,29-30,32-37,39-40
+vars/javaLibs.groovy
+  s_61f3803c542637::t_91feafb8c2f504 70,80-82
+  s_61f3803c542637::t_302c94d23906f3 67-69,71-79,83-97
+src/net/wooga/jenkins/pipeline/stages/Stages.groovy
+  s_61f3803c542637::t_165fa53655e35f 3,6,13,27-28,34-37
+vars/buildPrivateGradlePlugin.txt
+  s_61f3803c542637::t_d7ad3848def59c 17
+  s_61f3803c542637::t_5c3ed84b27914b 14-16,18-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.18",
+  "base_commit_sha": "e9162aa3d3940fec115c53789cf49fef8b261a7b",
+  "prompts": {},
+  "sessions": {
+    "s_61f3803c542637": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "99b7c6b2-0e59-4acd-800d-69ad60e61e41",
+        "model": "gemini-4-neon"
+      },
+      "human_author": null
+    }
+  }
+}
