@@ -1,14 +1,16 @@
 package net.wooga.jenkins.pipeline.stages
 
-import net.wooga.jenkins.pipeline.config.PipelineConfig;
+import net.wooga.jenkins.pipeline.config.PipelineConfig
 
 class Stages {
+     Stage setup
      Stage check
      Stage publish
      private Closure<Stage> stageFactory
 
      static Stages standard(Map jenkinsParams, PipelineConfig config) {
           return new Stages(
+                  new Stage(null, null),
                   new Stage(null, null),
                   new Stage(null, null),
                   { Closure cls -> Stage.fromClosure(jenkinsParams, config, cls) })
@@ -22,10 +24,15 @@ class Stages {
           return stages
      }
 
-     Stages(Stage check, Stage publish, Closure<Stage> stageFactory) {
+     Stages(Stage setup, Stage check, Stage publish, Closure<Stage> stageFactory) {
+          this.setup = setup
           this.check = check
           this.publish = publish
           this.stageFactory = stageFactory
+     }
+
+     void setSetup(Closure setupCls) {
+          this.setup = stageFactory(setupCls)
      }
 
      void setCheck(Closure checkCls) {

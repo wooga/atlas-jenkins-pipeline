@@ -64,6 +64,37 @@ def call(Map configMap = [:], Closure stepsConfigCls) {
         }
       }
 
+      stage('setup') {
+        when {
+          beforeAgent true
+          expression { return actions.setup.runWhenOrElse { actions.setup.action != null || configMap.setup != null } }
+        }
+        agent {
+          label "$mainPlatform && atlas"
+        }
+
+        steps {
+          script {
+            def withJavaVersion = new BasicSteps(this).javaVersionWrapper(config.conventions.javaVersion, config.conventions.javaVersionFile)
+            withJavaVersion {
+              actions.setup.runActionOrElse {
+                configMap.setup()
+              }
+            }
+          }
+        }
+
+        post {
+          cleanup {
+            script {
+              if(config.mainPlatform.clearWs) {
+                cleanWs()
+              }
+            }
+          }
+        }
+      }
+
       stage("check") {
         agent none
         when {
