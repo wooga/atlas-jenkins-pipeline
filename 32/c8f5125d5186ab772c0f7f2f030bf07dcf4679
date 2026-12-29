@@ -1,0 +1,19 @@
+vars/javaLibs.groovy
+  s_c715300b2c0a0f::t_d6df5d7dc2d42a 6,82-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.18",
+  "base_commit_sha": "32c8f5125d5186ab772c0f7f2f030bf07dcf4679",
+  "prompts": {},
+  "sessions": {
+    "s_c715300b2c0a0f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "s_c715300b2c0a0f",
+        "model": "unknown"
+      },
+      "human_author": "Joaquim Neto <joaquim.neto@wooga.net>"
+    }
+  }
+}
