@@ -3,6 +3,7 @@ import net.wooga.jenkins.pipeline.check.steps.BasicSteps
 import net.wooga.jenkins.pipeline.stages.Stages
 import net.wooga.jenkins.pipeline.config.JavaConfig
 
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //                                                                                                                    //
 // Step buildGradlePlugin                                                                                             //
@@ -78,7 +79,8 @@ def call(Map configMap = [:], Closure stepsConfigCls) {
             def withJavaVersion = new BasicSteps(this).javaVersionWrapper(config.conventions.javaVersion, config.conventions.javaVersionFile)
             withJavaVersion {
               actions.setup.runActionOrElse {
-                configMap.setup()
+                def setupCls = configMap.setup as Closure
+                setupCls?.call()
               }
             }
           }
