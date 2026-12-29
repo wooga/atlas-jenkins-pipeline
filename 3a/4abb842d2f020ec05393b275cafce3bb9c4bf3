@@ -1,0 +1,28 @@
+vars/javaLibs.groovy
+  s_61f3803c542637::t_302c94d23906f3 67-95
+  s_61f3803c542637::t_c39d6b76bc4081 22
+vars/buildPrivateGradlePlugin.txt
+  s_61f3803c542637::t_5c3ed84b27914b 14-24
+src/net/wooga/jenkins/pipeline/stages/Stages.groovy
+  s_61f3803c542637::t_165fa53655e35f 3,6,13,20-23,25-30,35-39,45-48,56-80
+test/groovy/net/wooga/jenkins/pipeline/stages/StagesSpec.groovy
+  s_61f3803c542637::t_e9b28dd23b6efc 1-112
+test/groovy/scripts/BuildPrivateGradlePluginSpec.groovy
+  s_61f3803c542637::t_d0e79d64ea50a0 1-136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.18",
+  "base_commit_sha": "3a4abb842d2f020ec05393b275cafce3bb9c4bf3",
+  "prompts": {},
+  "sessions": {
+    "s_61f3803c542637": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "99b7c6b2-0e59-4acd-800d-69ad60e61e41",
+        "model": "gemini-4-neon"
+      },
+      "human_author": "Joaquim Neto <joaquim.neto@wooga.net>"
+    }
+  }
+}
