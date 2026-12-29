@@ -1,0 +1,23 @@
+vars/javaLibs.groovy
+  s_61f3803c542637::t_64b1524ad8e0f1 22-27
+src/net/wooga/jenkins/pipeline/stages/Stages.groovy
+  s_61f3803c542637::t_f738a94e7436c9 20,22-23
+test/groovy/net/wooga/jenkins/pipeline/stages/StagesSpec.groovy
+  s_61f3803c542637::t_73ccad672447d3 38,43,46,53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.18",
+  "base_commit_sha": "76c5f25ae8e4269d23ccca70326bbc9e53498413",
+  "prompts": {},
+  "sessions": {
+    "s_61f3803c542637": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "99b7c6b2-0e59-4acd-800d-69ad60e61e41",
+        "model": "gemini-4-neon"
+      },
+      "human_author": "Joaquim Neto <joaquim.neto@wooga.net>"
+    }
+  }
+}
