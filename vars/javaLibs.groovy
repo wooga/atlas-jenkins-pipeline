@@ -3,6 +3,7 @@ import net.wooga.jenkins.pipeline.check.steps.BasicSteps
 import net.wooga.jenkins.pipeline.stages.Stages
 import net.wooga.jenkins.pipeline.config.JavaConfig
 
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //                                                                                                                    //
 // Step buildGradlePlugin                                                                                             //
@@ -51,6 +52,38 @@ def call(Map configMap = [:], Closure stepsConfigCls) {
             env.RELEASE_SCOPE = params.RELEASE_SCOPE?: defaultReleaseScope
           }
           sendSlackNotification "STARTED", true
+        }
+
+        post {
+          cleanup {
+            script {
+              if(config.mainPlatform.clearWs) {
+                cleanWs()
+              }
+            }
+          }
+        }
+      }
+
+      stage('setup') {
+        when {
+          beforeAgent true
+          expression { return actions.setup.runWhenOrElse { actions.setup.action != null || configMap.setup != null } }
+        }
+        agent {
+          label "$mainPlatform && atlas"
+        }
+
+        steps {
+          script {
+            def withJavaVersion = new BasicSteps(this).javaVersionWrapper(config.conventions.javaVersion, config.conventions.javaVersionFile)
+            withJavaVersion {
+              actions.setup.runActionOrElse {
+                def setupCls = configMap.setup as Closure
+                setupCls?.call()
+              }
+            }
+          }
         }
 
         post {

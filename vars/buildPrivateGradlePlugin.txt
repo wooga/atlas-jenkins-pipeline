@@ -12,3 +12,14 @@ def testEnvironment = [
 
 buildPrivateGradlePlugin plaforms: ['macos'], coverallsToken: coveralls_token, testEnvironment: testEnvironment
 ```
+
+An optional `setup` stage (running on the main platform before `check` and `publish`, with the configured Java version)
+can be provided as a Closure:
+
+```
+buildPrivateGradlePlugin platforms: ['macos'],
+                         javaVersion: 17,
+                         setup: {
+                             gradleWrapper "publishBinaryPackages"
+                         }
+```
